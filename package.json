@@ -1,0 +1,22 @@
+{
+  "name": "bloch",
+  "productName": "Bloch",
+  "version": "0.4.0",
+  "description": "Crystal structure viewer and editor",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "start": "python3 serve.py 8765",
+    "test": "node test/run.mjs",
+    "app": "electron electron/main.cjs",
+    "build:mac": "sh electron/build-mac.sh dist",
+    "dmg": "sh electron/make-dmg.sh dist/Bloch-darwin-arm64/Bloch.app release $npm_package_version",
+    "build:web": "sh build-web.sh",
+    "manual:pdf": "electron electron/make-pdf.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "33.4.11"
+  }
+}

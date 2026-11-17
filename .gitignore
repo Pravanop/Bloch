@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# dependencies and build output (all rebuilt by the npm scripts; see README)
+node_modules/
+dist/
+.build-stage/
+release/
+web-dist/
+Bloch-web.zip
+docs/Bloch-User-Manual.pdf
+
+# local files
+*.log
+.claude/

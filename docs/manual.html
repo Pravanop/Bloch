@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bloch User Manual</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1d2330; --muted:#5b6577; --line:#dfe3ea; --soft:#f5f7fa; --accent:#b8860b; --accent-bg:#fff6dc;
+  --link:#1b5fc2; --kbd-bg:#f1f3f7; --kbd-line:#c9d0dc; --note-bg:#eef4ff; --note-line:#9db8e8; --warn-bg:#fff1ee; --warn-line:#e3a79c;
+  --shadow:0 1px 2px rgba(20,30,50,.08),0 6px 20px rgba(20,30,50,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171d;--fg:#e4e8ef;--muted:#9aa4b5;--line:#2b313c;--soft:#1b1f27;--accent:#f2c94c;--accent-bg:#2a2616;
+    --link:#7fb2ff;--kbd-bg:#232834;--kbd-line:#3a4150;--note-bg:#18233a;--note-line:#34507f;--warn-bg:#331d1a;--warn-line:#7a4036;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--link)}
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 18px 40px 24px;border-right:1px solid var(--line);font-size:14px}
+nav.toc .brand{font-weight:700;font-size:18px;letter-spacing:.2px;margin-bottom:2px}
+nav.toc .ver{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.toc a:hover{background:var(--soft)}
+nav.toc a.on{background:var(--accent-bg);font-weight:600}
+nav.toc .grp{margin:14px 8px 4px;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+main{padding:36px 44px 90px;max-width:900px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+h2{font-size:25px;margin:54px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 6px}
+h4{font-size:15px;margin:18px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.lede{font-size:18px;color:var(--muted);margin:4px 0 22px}
+kbd{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:5px;padding:0 5px;white-space:nowrap}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+pre code{border:0;background:none;padding:0}
+.ui{font-weight:600}
+.note,.warn{border-left:4px solid var(--note-line);background:var(--note-bg);padding:8px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.note b:first-child,.warn b:first-child{margin-right:4px}
+figure{margin:18px 0}
+figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start;margin:14px 0}
+.side figure{margin:0}
+.side.left{grid-template-columns:250px minmax(0,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.callouts{position:relative}
+.co{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#f2c94c;color:#16181d;font:700 14px/26px -apple-system,Helvetica,Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #16181d,0 2px 8px rgba(0,0,0,.5)}
+.legend{columns:2;column-gap:28px;margin:10px 0;padding-left:0;list-style:none;counter-reset:l}
+.legend li{counter-increment:l;break-inside:avoid;padding-left:34px;position:relative;margin:6px 0}
+.legend li:before{content:counter(l);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:#f2c94c;color:#16181d;font:700 13px/23px -apple-system,Helvetica,Arial,sans-serif;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td:first-child{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:38px;margin:10px 0}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent);color:var(--fg);font:700 13px/24px sans-serif;text-align:center}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:2px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.cards a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--soft)}
+.cards a:hover{border-color:var(--accent)}
+.cards b{display:block;margin-bottom:2px}
+.cards span{font-size:13.5px;color:var(--muted)}
+footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  main{padding:26px 20px 70px}
+  .side,.side.left,.pair,.cards{grid-template-columns:1fr}
+  .legend{columns:1}
+}
+@media print{
+  :root{--bg:#fff;--fg:#111;--muted:#555;--line:#ccc;--soft:#f5f5f5}
+  nav.toc{display:none}
+  .layout{display:block}
+  main{max-width:none;padding:0}
+  h2,h3,h4{break-after:avoid}
+  h2{border-top:0;padding-top:0;margin-top:30px}
+  figure,table,.note,.warn,.side{break-inside:avoid}
+  figure img{box-shadow:none}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" id="toc">
+  <div class="brand">Bloch</div>
+  <div class="ver">User manual · version 0.4.0 (test build 2)</div>
+  <ol>
+    <li class="grp">Getting started</li>
+    <li><a href="#welcome">Welcome</a></li>
+    <li><a href="#install">Install and first launch</a></li>
+    <li><a href="#tour">A tour of the window</a></li>
+    <li><a href="#quick">Five-minute walkthrough</a></li>
+    <li class="grp">Working with files</li>
+    <li><a href="#files">Opening, saving, exporting</a></li>
+    <li><a href="#tabs">Tabs</a></li>
+    <li class="grp">Looking at a structure</li>
+    <li><a href="#nav">Moving around the 3D view</a></li>
+    <li><a href="#views">Views panel</a></li>
+    <li><a href="#appearance">Appearance (Look)</a></li>
+    <li><a href="#neigh">Bonds and polyhedra</a></li>
+    <li><a href="#density">Electron density</a></li>
+    <li><a href="#magnetic">Magnetic moments</a></li>
+    <li><a href="#proj">2D projection</a></li>
+    <li class="grp">Editing</li>
+    <li><a href="#select">Selecting atoms</a></li>
+    <li><a href="#edit">Editing atoms</a></li>
+    <li><a href="#math">Maths in number fields</a></li>
+    <li><a href="#freeze">Freezing atoms</a></li>
+    <li><a href="#cell">Cell and supercells</a></li>
+    <li><a href="#measure">Measuring</a></li>
+    <li><a href="#symmetry">Symmetry</a></li>
+    <li class="grp">Building</li>
+    <li><a href="#slab">Surface slabs</a></li>
+    <li><a href="#iface">Interfaces</a></li>
+    <li class="grp">Reference</li>
+    <li><a href="#keys">Keyboard shortcuts</a></li>
+    <li><a href="#formats">File formats</a></li>
+    <li><a href="#limits">Known limits</a></li>
+    <li><a href="#help">Troubleshooting and feedback</a></li>
+  </ol>
+</nav>
+
+<main>
+<h1>Bloch User Manual</h1>
+<p class="lede">A crystal-structure viewer and editor for the Mac, built for people who spend their day changing structures, not just looking at them.</p>
+
+<div class="cards">
+  <a href="#quick"><b>New here?</b><span>A five-minute walkthrough from opening a file to saving a POSCAR.</span></a>
+  <a href="#keys"><b>Shortcuts</b><span>Every key and mouse gesture on one page.</span></a>
+  <a href="#help"><b>Something wrong?</b><span>Fixes for common problems and what to include in a report.</span></a>
+</div>
+
+<!-- ============================================================ WELCOME -->
+<h2 id="welcome">Welcome</h2>
+<p>Bloch shows crystal structures in 3D and lets you edit them directly: select a group of atoms with a box or lasso, move, rotate, recolour, delete or replace them, then save a clean POSCAR, CIF or XYZ. It also builds supercells, surface slabs and interfaces, finds space groups, measures distances and angles, and draws electron-density isosurfaces from CHGCAR, PARCHG, LOCPOT or cube files.</p>
+<p>It is intended as a day-to-day replacement for the viewing and structure-editing half of VESTA, with much stronger editing. Everything happens on your computer. Files are read locally and nothing is uploaded.</p>
+
+<h3>What you can do</h3>
+<ul>
+  <li><b>See</b> structures as ball-and-stick, space-filling, sticks or wireframe, with a unit cell, bonds, coordination polyhedra, labels and isosurfaces.</li>
+  <li><b>Select</b> atoms by clicking, box, free-hand lasso, element, bonded cluster or position range.</li>
+  <li><b>Edit</b> by dragging, typing exact numbers (with maths), rotating, mirroring, changing element, adding, deleting, duplicating and merging atoms. Every edit can be undone.</li>
+  <li><b>Build</b> supercells (any integer matrix), surface slabs from (hkl) with terminations, and interfaces between two slabs with lattice matching and strain.</li>
+  <li><b>Analyse</b> with distance, angle and dihedral measurement, centroids, space-group detection, symmetrization and symmetry-locked editing.</li>
+  <li><b>Work with magnetic structures:</b> open a magnetic CIF (mCIF) to see the moments as arrows, add or edit moments on any structure, and save them back as an mCIF.</li>
+  <li><b>Prepare VASP runs</b> by freezing atoms (selective dynamics) and saving a POSCAR with the F/T flags.</li>
+  <li><b>Work in several tabs</b>, one per structure, each with its own undo history.</li>
+</ul>
+
+<!-- ============================================================ INSTALL -->
+<h2 id="install">Install and first launch</h2>
+
+<h3>The Mac app</h3>
+<ol class="steps">
+  <li>Open the disk image or zip you were sent and drag <span class="ui">Bloch</span> into your <span class="ui">Applications</span> folder.</li>
+  <li>Double-click Bloch. The test build is <b>not yet notarized by Apple</b>, so macOS may say it cannot verify the app. This is expected for this build.</li>
+  <li>If it is blocked, open <span class="ui">System Settings ▸ Privacy &amp; Security</span>, scroll down to the message about Bloch and press <span class="ui">Open Anyway</span>. You only need to do this once.</li>
+</ol>
+<p>If you prefer Terminal, this removes the download flag from the app and has the same effect:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/Bloch.app</code></pre>
+<div class="note"><b>Mac requirements.</b> This test build is for Apple Silicon Macs (M1 and later). It starts with an empty tab.</div>
+
+<h3>In a browser (Windows, Linux or Mac)</h3>
+<p>Bloch also runs as a web page, with the same features except the native menus. If you were given a web address, open it in <b>Chrome or Edge</b> (best), or Safari or Firefox. Everything runs inside your browser on your own machine: files you open are read locally and nothing is uploaded.</p>
+<ul>
+  <li><b>Keys.</b> On Windows and Linux the tooltips and the <kbd>?</kbd> card show <kbd>Ctrl</kbd>, <kbd>Alt</kbd> and <kbd>Shift</kbd> in place of <kbd>⌘</kbd>, <kbd>⌥</kbd> and <kbd>⇧</kbd>. This manual is written with the Mac symbols, so read <kbd>⌘</kbd> as <kbd>Ctrl</kbd> and <kbd>⌥</kbd> as <kbd>Alt</kbd>.</li>
+  <li><b>Tabs.</b> A browser keeps <kbd>Ctrl</kbd>+<kbd>T</kbd>, <kbd>Ctrl</kbd>+<kbd>W</kbd> and <kbd>Ctrl</kbd>+<kbd>Tab</kbd> for its own tabs, so Bloch cannot use them. Use the <span class="ui">+</span> button to open a tab, the <span class="ui">×</span> on a tab to close it, and click a tab to switch.</li>
+  <li><b>Saving.</b> Chrome and Edge can write back to a file you choose: the first Save in a tab asks where, and later Saves overwrite it. Safari and Firefox download a copy each time. The Mac-only items (File and Edit menus) are replaced by the buttons in the top bar, and the 2D projection is the <span class="ui">2D</span> button in the view bar.</li>
+  <li><b>Closing the page.</b> If any tab has unsaved edits, the browser asks before you close or reload the page. Reloading otherwise loses everything, so save first.</li>
+  <li><b>Atom colours</b> and view preferences are stored in your browser, for this web address only.</li>
+</ul>
+
+<h3>Associating files with Bloch</h3>
+<p>Bloch appears in Finder under <span class="ui">Open With</span> for any file, including files with no extension such as <code>POSCAR</code> and <code>CONTCAR</code>. To make it the default for one kind of file, select a file in Finder, press <kbd>⌘I</kbd>, choose Bloch under <span class="ui">Open with</span> and press <span class="ui">Change All…</span>.</p>
+
+<!-- ============================================================ TOUR -->
+<h2 id="tour">A tour of the window</h2>
+<figure>
+  <div class="callouts">
+  <img src="img/overview.png" alt="The Bloch window with a baddeleyite HfO2 cell open">
+  <span class="co" style="left:48.5%;top:2.6%">1</span>
+  <span class="co" style="left:24.4%;top:7.2%">2</span>
+  <span class="co" style="left:1.8%;top:62%">3</span>
+  <span class="co" style="left:55%;top:19.5%">4</span>
+  <span class="co" style="left:62.9%;top:38%">5</span>
+  <span class="co" style="left:20.8%;top:77%">6</span>
+  <span class="co" style="left:14.8%;top:87.7%">7</span>
+  <span class="co" style="left:74%;top:14.8%">8</span>
+  <span class="co" style="left:92.5%;top:58%">9</span>
+  <span class="co" style="left:51.8%;top:98.1%">10</span>
+  </div>
+  <figcaption>The window, with a CIF of baddeleyite HfO₂ open.</figcaption>
+</figure>
+<ol class="legend">
+  <li><b>Top bar.</b> <span class="ui">Open…</span>, a <span class="ui">Samples…</span> menu, <span class="ui">Save</span>, <span class="ui">Export</span>, <span class="ui">Undo</span> and <span class="ui">Redo</span>. The <span class="ui">?</span> button at the right shows shortcuts.</li>
+  <li><b>Tabs.</b> One per open structure. A coloured dot means unsaved edits. <span class="ui">+</span> opens a new tab or a file.</li>
+  <li><b>Tools.</b> Select, Region select, Pan, Move, Rotate, Measure, and the symmetry Lock.</li>
+  <li><b>View bar.</b> Look along a, b or c, along plane normals, Iso, Fit, Rotate ▾, Persp/Ortho, and the background switch.</li>
+  <li><b>3D view.</b> Where you look at and work on the structure.</li>
+  <li><b>Views.</b> A collapsible panel for looking along any [uvw] or (hkl).</li>
+  <li><b>Axes.</b> The a, b, c gizmo. Click a coloured letter to look along that axis.</li>
+  <li><b>Side-panel tabs.</b> <span class="ui">Edit · Look · Cell · Neigh · Build</span>.</li>
+  <li><b>Panel.</b> Cards for the selected tab. Click a card title to collapse it.</li>
+  <li><b>Status bar.</b> What is under the cursor, the space group (click it to open the symmetry details), and the formula, atom count, volume and cell.</li>
+</ol>
+
+<h3>What each side-panel tab is for</h3>
+<table>
+  <tr><th>Tab</th><th>Use it for</th></tr>
+  <tr><td><span class="ui">Edit</span></td><td>Selection, modifying atoms, freezing atoms, adding atoms, and the editable atom table.</td></tr>
+  <tr><td><span class="ui">Look</span></td><td>Colours, shading, atom style and size, per-element settings, the scene (cell, labels, background) and, for volumetric files, the density controls.</td></tr>
+  <tr><td><span class="ui">Cell</span></td><td>Supercells, lattice parameters, display range, tidy-up tools, and everything about symmetry.</td></tr>
+  <tr><td><span class="ui">Neigh</span></td><td>Bond rules and styles, and coordination polyhedra.</td></tr>
+  <tr><td><span class="ui">Build</span></td><td>Surface slabs and interfaces.</td></tr>
+</table>
+
+<!-- ============================================================ QUICK -->
+<h2 id="quick">Five-minute walkthrough</h2>
+<p>Try this with one of your own structures, or with <span class="ui">Samples… ▸ HfO₂ baddeleyite</span>.</p>
+<ol class="steps">
+  <li><b>Open a structure.</b> Press <kbd>⌘O</kbd> and choose a CIF or POSCAR, or drop a file on the window. It opens in its own tab.</li>
+  <li><b>Look around.</b> Drag to rotate, scroll to zoom, right-drag (or the hand tool, <kbd>H</kbd>) to pan. Press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> to look along a, b or c.</li>
+  <li><b>Select some atoms.</b> Hold <kbd>⇧</kbd> and drag a box around a group, or click an element chip (for example <span class="ui">O 8</span>) in the Edit tab to select all oxygens.</li>
+  <li><b>Change them.</b> In <span class="ui">Edit ▸ Modify selection</span> type a new element and press <span class="ui">Apply</span>, or switch to the Move tool (<kbd>G</kbd>) and drag. Made a mistake? <kbd>⌘Z</kbd>.</li>
+  <li><b>Check a distance.</b> Press <kbd>M</kbd> and click two atoms. The distance appears in the box at the top right and on the structure.</li>
+  <li><b>Make it bigger.</b> In the <span class="ui">Cell</span> tab pick a supercell preset (for example 2 × 2 × 2) and press <span class="ui">Make supercell</span>.</li>
+  <li><b>Freeze the bottom layers.</b> In <span class="ui">Edit ▸ Freeze atoms</span> use <span class="ui">Select by position</span> (z from 0 to 6 Å, then <span class="ui">Select</span>), then press <span class="ui">Freeze</span>.</li>
+  <li><b>Save.</b> Press <kbd>⇧⌘S</kbd> and name the file <code>POSCAR_new</code> (or <code>structure.cif</code>). The file format follows the name.</li>
+</ol>
+
+<!-- ============================================================ FILES -->
+<h2 id="files">Opening, saving, exporting</h2>
+
+<h3>Opening files</h3>
+<ul>
+  <li><span class="ui">Open…</span> or <kbd>⌘O</kbd> opens the standard Mac file dialog. It does not filter by file type, so <code>POSCAR</code>, <code>CONTCAR</code>, <code>CHGCAR</code>, <code>PARCHG</code> and so on can be selected directly. You can select several files at once; each opens in its own tab.</li>
+  <li>Drag files onto the window.</li>
+  <li>Double-click a file in Finder, or use <span class="ui">Open With ▸ Bloch</span>, or drop files on the Dock icon.</li>
+  <li><span class="ui">Samples…</span> in the top bar loads small example structures, including a density cube.</li>
+</ul>
+<p>Bloch starts with an empty tab. The first file you open replaces that empty tab; later files open in new tabs. See <a href="#formats">File formats</a> for what is understood.</p>
+
+<h3>Saving</h3>
+<ul>
+  <li><b>Save</b> (<kbd>⌘S</kbd>) writes back to the file the tab came from. The Save button is highlighted and the tab shows a dot while there are unsaved edits.</li>
+  <li><b>Save As…</b> (<kbd>⇧⌘S</kbd>, also under <span class="ui">Export</span>) asks for a new name. The <b>format follows the file name</b>: <code>.cif</code> writes a CIF, <code>.xyz</code> or <code>.extxyz</code> writes extended XYZ, and anything else (<code>.vasp</code>, <code>POSCAR_…</code>, <code>CONTCAR</code>) writes a POSCAR.</li>
+  <li>A tab with no file behind it (new, a slab or an interface you built) asks where to save the first time.</li>
+  <li>In a browser, the first Save in a tab asks where to save; Safari and Firefox download a copy each time.</li>
+</ul>
+<div class="warn"><b>Bloch protects your original files.</b> A CHGCAR, PARCHG, LOCPOT or cube file holds a density grid that Bloch does not write back, so <span class="ui">Save</span> on one of those always becomes <span class="ui">Save As</span> (to a structure-only file) instead of overwriting it. Saving over a CIF asks first, because Bloch writes CIFs in P1 (every atom listed; symmetry operators, labels and occupancies are dropped).</div>
+
+<h3>Export menu</h3>
+<table>
+  <tr><th>Item</th><th>What you get</th></tr>
+  <tr><td>Save As…</td><td>Choose a name and location; format follows the name.</td></tr>
+  <tr><td>POSCAR (VASP)</td><td>Downloads <code>POSCAR_&lt;name&gt;</code>. Selective-dynamics flags are included if any atom is frozen.</td></tr>
+  <tr><td>CIF (P1)</td><td>All atoms listed explicitly, no symmetry operators.</td></tr>
+  <tr><td>mCIF, magnetic (P1)</td><td>A magnetic CIF with every atom and its moment (see <a href="#magnetic">Magnetic moments</a>). Needs at least one moment.</td></tr>
+  <tr><td>extXYZ</td><td>Extended XYZ with the lattice.</td></tr>
+  <tr><td>PNG image (2×)</td><td>The 3D view at twice the on-screen resolution.</td></tr>
+  <tr><td>PNG, transparent</td><td>The same, with no background, for slides and papers.</td></tr>
+</table>
+<p>The 2D projection has its own PNG and SVG export; see <a href="#proj">2D projection</a>.</p>
+
+<h3>Undo and redo</h3>
+<p><kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (or the top-bar buttons) step through every edit in the current tab. There is no fixed limit. Each tab has its own history.</p>
+
+<!-- ============================================================ TABS -->
+<h2 id="tabs">Tabs</h2>
+<p>Each structure lives in its own tab with its own edits, undo history, view settings and camera. Switching tabs changes nothing in the others.</p>
+<ul>
+  <li><kbd>⌘T</kbd> opens a new empty tab; <kbd>⌘W</kbd> closes the current one. <kbd>⌃Tab</kbd> and <kbd>⌃⇧Tab</kbd> move to the next and previous tab (also under the <span class="ui">Window</span> menu).</li>
+  <li>The <span class="ui">+</span> button opens a menu: Open file…, New empty structure, Duplicate this tab, Atom colours….</li>
+  <li><span class="ui">Duplicate Tab</span> (File menu) makes an independent copy. It is a convenient way to try a risky edit.</li>
+  <li>Drag a tab left or right to reorder.</li>
+  <li>Closing a tab with unsaved edits asks first.</li>
+  <li>Slabs and interfaces open in new tabs. The interface builder reuses its own tab each time you rebuild (see <a href="#iface">Interfaces</a>).</li>
+</ul>
+<div class="note"><b>Atom colours are global.</b> If you change the colour of an element in one tab, it changes in every tab and in every file you open later. See <a href="#appearance">Appearance</a>.</div>
+
+<!-- ============================================================ NAV -->
+<h2 id="nav">Moving around the 3D view</h2>
+
+<h3>Mouse and trackpad</h3>
+<table>
+  <tr><th>Gesture</th><th>What it does</th></tr>
+  <tr><td>Drag</td><td>Rotate the view (in the Select and Measure tools).</td></tr>
+  <tr><td>Scroll, or pinch</td><td>Zoom.</td></tr>
+  <tr><td>Right-drag, or the Pan tool (<kbd>H</kbd>)</td><td>Pan.</td></tr>
+  <tr><td>Move tool with nothing selected</td><td>Also pans, so Move and Pan feel the same until you have a selection.</td></tr>
+  <tr><td>Double-click an atom</td><td>Selects the whole bonded cluster it belongs to.</td></tr>
+</table>
+
+<h3>The view bar</h3>
+<ul>
+  <li><span class="ui">View along a / b / c</span> turns the crystal so you look down that axis. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> do the same; hold <kbd>⇧</kbd> (or press <span class="ui">±</span>) to look from the opposite side.</li>
+  <li><span class="ui">⟂ plane</span> (<span class="ui">a* b* c*</span>, keys <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd>) looks along the normal of the bc, ca or ab plane. For non-orthogonal cells this is not the same as looking along a, b or c.</li>
+  <li><span class="ui">Iso</span> (<kbd>I</kbd>) returns to a default three-quarter view; <span class="ui">Fit</span> (<kbd>0</kbd>) fits the structure to the window; <kbd>F</kbd> zooms to the selected atoms.</li>
+  <li><span class="ui">Persp / Ortho</span> (<kbd>P</kbd>) switches between perspective and orthographic. Bloch starts in <b>orthographic</b> and remembers your choice.</li>
+  <li><span class="ui">Background</span> switches between black and white. The cell colour adjusts so it stays visible.</li>
+</ul>
+
+<h3>Rotating by exact amounts, and locking an axis</h3>
+<p>Press <span class="ui">⟳ Rotate ▾</span> to open the rotate panel.</p>
+<figure>
+  <img src="img/rotate-popover.png" alt="The Rotate popover open over the 3D view">
+  <figcaption>The Rotate panel: mouse-drag lock, step size and step buttons.</figcaption>
+</figure>
+<ul>
+  <li><b>Mouse drag</b> can be <span class="ui">Free</span> or locked to <span class="ui">X</span>, <span class="ui">Y</span> or <span class="ui">Z</span> of the screen, like Blender. Press <kbd>X</kbd>, <kbd>Y</kbd> or <kbd>Z</kbd> to lock, and press the same key again to free it. While locked, dragging spins the view only about that axis.</li>
+  <li><b>Step</b> is the angle for the buttons (type any number or pick 5, 15, 45, 90). Maths works: <code>360/7</code>.</li>
+  <li><b>Axes</b> chooses whether the step buttons turn about the screen axes or the crystal a, b, c axes.</li>
+  <li><kbd>⌥</kbd> plus the arrow keys or <kbd>PgUp</kbd>/<kbd>PgDn</kbd> rotates by one step from the keyboard when no atoms are selected.</li>
+</ul>
+
+<!-- ============================================================ VIEWS -->
+<h2 id="views">Views panel</h2>
+<p>Above the axes gizmo at the lower left is a collapsible <span class="ui">Views</span> panel for looking along any crystal direction or plane normal.</p>
+<figure>
+  <img src="img/views-panel.png" alt="Views panel expanded showing direction presets">
+  <figcaption>The Views panel with a grid of common directions and a box for your own numbers.</figcaption>
+</figure>
+<ul>
+  <li><span class="ui">[uvw] direction</span> looks along a lattice direction, for example <code>[111]</code>.</li>
+  <li><span class="ui">(hkl) normal</span> looks along the normal of a plane, for example <code>(110)</code>.</li>
+  <li>Click a preset in the grid, or type three numbers and press <span class="ui">Go</span>. Maths is accepted: <code>1/2</code>, <code>-1</code>. The <span class="ui">±</span> button in the view bar flips to the other side.</li>
+  <li>The panel remembers whether it was open.</li>
+</ul>
+<p>The coloured <b>axes gizmo</b> below it does the same job with one click: click a coloured letter to look along that axis; the hollow ring looks from the opposite side.</p>
+
+<!-- ============================================================ APPEARANCE -->
+<h2 id="appearance">Appearance (Look)</h2>
+<div class="side">
+  <div>
+    <p>The <span class="ui">Look</span> tab controls how everything is drawn. Settings belong to the current tab, except atom colours, which are global.</p>
+    <h3>Look presets</h3>
+    <p>One click sets a whole style: <span class="ui">Dark</span>, <span class="ui">VESTA</span>, <span class="ui">ASE</span>, <span class="ui">Paper</span> (white background, flat colours; good for figures), <span class="ui">Cartoon</span> and <span class="ui">Metal</span>. You can adjust anything afterwards.</p>
+    <h3>Shading</h3>
+    <p><span class="ui">Glossy</span>, <span class="ui">Matte</span>, <span class="ui">Metal</span>, <span class="ui">Toon</span> or <span class="ui">Flat</span>. Depending on the choice you get <b>Shininess</b>, <b>Specular</b> and <b>Metalness</b> sliders. An optional <b>Outline</b> adds an edge line with its own thickness and colour. <b>Ambient</b> and <b>Key light</b> change the lighting.</p>
+    <h3>Atoms</h3>
+    <p>Pick <span class="ui">Ball &amp; stick</span>, <span class="ui">Space-fill</span>, <span class="ui">Sticks</span> or <span class="ui">Wire</span>; set a global <b>Atom size</b> and <b>Atom opacity</b>; choose a <b>Colour scheme</b> (Jmol/ASE, Vivid, Pastel, Muted, Greyscale).</p>
+    <h3>Per element</h3>
+    <p>A table with one row per element in the structure: colour, radius, a <b>tick box</b> (ticked = shown; untick to hide that element), a target button to select every atom of that element, and a reset button for its colour.</p>
+    <h3>Scene</h3>
+    <p>Show or hide the unit cell and choose its colour and line width; mark frozen atoms; choose labels (none, element, index, element + index); set the background; switch perspective.</p>
+  </div>
+  <figure><img src="img/look-panel.png" alt="The Look tab"><figcaption>The Look tab.</figcaption></figure>
+</div>
+
+<h3>Recolouring only some atoms</h3>
+<p>Select atoms in the 3D view, then use the <span class="ui">Selected atoms</span> card at the top of the Look tab (or press <span class="ui">Colour…</span> in Edit ▸ Modify selection, which jumps there):</p>
+<ul>
+  <li><b>Colour</b>: pick any colour or one of the swatches. <span class="ui">Element colour</span> goes back.</li>
+  <li><b>Size ×</b> scales the radius, <b>Opacity</b> makes them see-through.</li>
+  <li><span class="ui">Reset selected</span> clears the changes for the selection; <span class="ui">Reset all overrides</span> clears them everywhere in the tab.</li>
+</ul>
+<p>This is the quickest way to highlight a defect, a dopant, or one layer. It is saved with the tab, can be undone, and does not change the structure file.</p>
+<figure>
+  <img src="img/look-paper.png" alt="Baddeleyite shown with the Paper look preset on white">
+  <figcaption>The <span class="ui">Paper</span> preset: white background, matte atoms and an outline.</figcaption>
+</figure>
+
+<h3>Global atom colours</h3>
+<p>Choose <span class="ui">View ▸ Atom Colours…</span> (<kbd>⇧⌘C</kbd>), or the button at the bottom of the per-element table. Click an element in the periodic table and pick its colour. The colours are <b>saved on this computer and apply to every file you open, now and later</b>. Elements present in the current structure have a ring; elements you changed have a dot. <span class="ui">Reset all colours</span> returns to the scheme.</p>
+<figure>
+  <img src="img/colors.png" alt="The Atom colours dialog showing a periodic table">
+  <figcaption>The Atom colours dialog.</figcaption>
+</figure>
+
+<!-- ============================================================ NEIGH -->
+<h2 id="neigh">Bonds and polyhedra</h2>
+<p>The <span class="ui">Neigh</span> tab has two panes, <span class="ui">Bonds</span> and <span class="ui">Polyhedra</span>, switched at the top. Neighbour searching respects periodic boundaries, so bonds across the cell edge are found correctly.</p>
+
+<h3>Bonds</h3>
+<div class="side">
+  <div>
+    <ul>
+      <li><b>Show bonds</b> turns bonds on or off. Choose the <b>Cylinder</b>, <b>Line</b> or <b>Dashed</b> style and set the radii.</li>
+      <li><b>Colour</b> either splits each bond at its midpoint using the two atom colours, or uses one colour.</li>
+      <li><b>Auto length ×</b> scales the default maximum bond length (the sum of the two covalent radii). Raise it to bond more, lower it to bond less. It only affects pairs you have not edited.</li>
+    </ul>
+    <h4>Bond pairs</h4>
+    <p>Every element pair in the structure is listed with a tick box, <b>min</b> and <b>max</b> distances in Å, and how many bonds the pair makes <b>per cell</b>. Edit the numbers to set exactly which distances count as bonds. <span class="ui">Reset all to auto</span> undoes this.</p>
+    <p>Click a pair to see the list of actual distances found in the cell below the table, and to give that pair its own style, radius or colour (for example a thicker dashed line for one special bond). <span class="ui">Reset this pair</span> removes the override.</p>
+  </div>
+  <figure><img src="img/neigh-bonds.png" alt="The Neigh tab, Bonds pane"><figcaption>Bonds pane.</figcaption></figure>
+</div>
+<p><span class="ui">Cell ▸ Display range ▸ Complete bonds across the boundary</span> (on by default) draws the atoms at the far end of a bond that would otherwise be cut off at the cell edge.</p>
+
+<h3>Polyhedra</h3>
+<p>A coordination polyhedron is drawn around an atom using its bonded neighbours, so set the bond lengths first.</p>
+<figure>
+  <img src="img/neigh-poly.png" alt="A Hf coordination polyhedron drawn in baddeleyite">
+  <figcaption>Polyhedra enabled around Hf. The table shows the coordination number (CN 7.0) and the ligand element.</figcaption>
+</figure>
+<ul>
+  <li>Tick an element in the table to draw polyhedra around it. <span class="ui">Auto-enable</span> ticks every element that has four or more bonded neighbours; <span class="ui">None</span> clears them.</li>
+  <li>Select a centre element to style its polyhedra: <b>Colour</b> (atom colour or custom), <b>Opacity</b>, <b>Show faces</b>, <b>Show edges</b>, edge colour and width.</li>
+  <li><b>Neighbour elements to include</b> chooses which ligand elements make up the polyhedron.</li>
+</ul>
+
+<!-- ============================================================ DENSITY -->
+<h2 id="density">Electron density</h2>
+<p>Open a CHGCAR, CHG, PARCHG, LOCPOT, ELFCAR or Gaussian cube file. The atoms appear as usual and an <span class="ui">Electron density</span> card appears at the <b>top of the Look tab</b> (it is not shown for files without a grid).</p>
+<div class="side">
+  <div>
+    <ul>
+      <li><b>Show isosurface</b> toggles the surface.</li>
+      <li><b>Level</b> sets the isovalue with a slider, a number box (in the file's own units, shown next to it) or the percentage buttons 5%, 10%, 25% and 50% of the maximum.</li>
+      <li><b>Colour</b> and <b>Opacity</b> style the surface. If the data has negative values (for example a difference density or LOCPOT), a <b>negative lobe</b> option adds a second colour for them.</li>
+      <li><b>Atoms</b> can be <span class="ui">Solid</span>, <span class="ui">Faded</span> or <span class="ui">Ghost</span> so you can see the density through them.</li>
+    </ul>
+    <p>The surface is repeated to fill the displayed range, so a 2 × 2 × 2 display range shows the density in every cell.</p>
+  </div>
+  <figure><img src="img/density-panel.png" alt="Electron density card"><figcaption>Density card.</figcaption></figure>
+</div>
+<figure>
+  <img src="img/density.png" alt="Isosurface of a Gaussian density demo with faded atoms">
+  <figcaption>Isosurface from the demo cube file, with faded atoms.</figcaption>
+</figure>
+<div class="note"><b>Large files.</b> Density grids can be tens of megabytes and are held in memory. If Bloch feels slow with several large files open, close the tabs you no longer need.</div>
+
+<!-- ============================================================ MAGNETIC -->
+<h2 id="magnetic">Magnetic moments</h2>
+<p>Atoms can carry a magnetic moment, a vector in Bohr magnetons (µB). Bloch draws it as an arrow on the atom. Open a <b>magnetic CIF</b> (<code>.mcif</code>, or a <code>.cif</code> with magnetic data) and the arrows appear, with the <span class="ui">Magnetic moments</span> card at the top of the Look tab. You can also add moments to any structure by hand.</p>
+<figure>
+  <img src="img/magnetic.png" alt="A collinear antiferromagnet drawn with up and down arrows on the atoms">
+  <figcaption>The sample <span class="ui">Cr antiferromagnet (magnetic CIF)</span> as a 1 × 2 × 2 supercell, with up and down moments.</figcaption>
+</figure>
+
+<h3>Opening a magnetic CIF</h3>
+<ul>
+  <li>Bloch reads the <b>magnetic space-group operators</b> (each with its time-reversal sign, <code>+1</code> or <code>-1</code>) and the centering operators, expands the atoms, and gives every symmetry-equivalent atom the correctly transformed moment. A time-reversed operator reverses the moment, as an anti-centering does in an antiferromagnet.</li>
+  <li>Moments are read from the <code>_atom_site_moment.crystalaxis_x/y/z</code> columns. In an mCIF these are the components along <b>a/|a|, b/|b|, c/|c|</b> (not along Cartesian x, y, z), and Bloch converts them for you.</li>
+  <li>If the file lists no magnetic operators, the ordinary symmetry operators are used with no time reversal.</li>
+  <li>A modulated (incommensurate) mCIF is not drawn: its Fourier components are ignored and Bloch says so.</li>
+</ul>
+
+<h3>Showing the arrows (Look tab)</h3>
+<ul>
+  <li><b>Show moment arrows</b> turns them on and off.</li>
+  <li><b>Length (Å per µB)</b> and <b>Thickness</b> start on <i>auto</i>: the longest arrow is about four atom radii long, so small and large moments both show. Move a slider to set your own value; <span class="ui">Auto size</span> returns to automatic.</li>
+  <li><b>Position</b>: centred on the atom (a moment pointing up shows above and below the atom), starting at the atom centre, or starting at the atom surface.</li>
+  <li><b>Colour</b>: one colour, or <span class="ui">By sign (up / down)</span> with two colours. The sign is taken along the direction of the largest moment, so it suits collinear structures.</li>
+  <li><span class="ui">Scene ▸ Labels ▸ magnetic moment</span> writes each moment's size (µB) next to its atom. Hovering an atom shows its moment vector and size in the status bar.</li>
+</ul>
+
+<h3>Setting moments (Edit tab)</h3>
+<div class="side">
+  <div>
+    <p>Select atoms, then use the <span class="ui">Magnetic moments</span> card (it opens by itself when a magnetic file is open).</p>
+    <ul>
+      <li><b>Moment of the selection</b>: type three numbers and press <span class="ui">Set</span>. Choose <span class="ui">Cartesian x y z</span> or <span class="ui">Crystal axes a b c</span> (the same convention as an mCIF). The fields show the current value when all selected atoms share one. Maths is accepted, for example <code>2*1.1</code>.</li>
+      <li><b>Collinear</b>: enter a size in µB, pick x, y, z or a, b, c, and press <span class="ui">Set</span>. A negative number points the other way.</li>
+      <li><span class="ui">Flip ±</span> reverses the selected moments. <span class="ui">scale ×</span> multiplies them. <span class="ui">Clear</span> removes them.</li>
+      <li><span class="ui">Select magnetic atoms</span> selects every atom that has a moment.</li>
+    </ul>
+  </div>
+  <figure><img src="img/magnetic-edit.png" alt="The Magnetic moments card in the Edit tab"><figcaption>The Edit card.</figcaption></figure>
+</div>
+<p>To build a simple antiferromagnet, select one sublattice (the element chips or <span class="ui">Select by position</span> help), set <span class="ui">Collinear</span> to 3 µB along z, then select the other sublattice and set −3 µB.</p>
+
+<h3>What happens to moments when you edit</h3>
+<ul>
+  <li>Moments <b>move with their atoms</b>. Copies (Duplicate) and supercells carry them along, and Undo restores them.</li>
+  <li><b>Rotating a group of atoms</b> turns their moments with them. <b>Mirroring</b> treats them as spin (axial) vectors: the part along the mirror normal stays, the in-plane part reverses.</li>
+  <li><b>Changing the cell</b> (lattice parameters, Symmetrize) keeps each moment fixed relative to the crystal axes, so a moment along c stays along c.</li>
+  <li><b>Slabs and interfaces</b> rotate the moments into the new cell. In an interface, the top slab's moments are turned with it when you set a rotation angle.</li>
+  <li>The symmetry lock moves positions only; it does not copy a moment to the symmetry images, so set each sublattice yourself.</li>
+  <li>A <b>standardized cell</b> (Cell ▸ Symmetrize) does not carry moments over. Bloch says so when you use it, and Undo brings them back.</li>
+</ul>
+
+<h3>Saving</h3>
+<ul>
+  <li><span class="ui">Export ▸ mCIF, magnetic (P1)</span>, or <span class="ui">Save As</span> with a <code>.mcif</code> name, writes a magnetic CIF. It is in magnetic space group P1 (BNS 1.1): every atom is listed with its own moment, in µB along a/|a|, b/|b|, c/|c|, so other programs read it without symmetry. Atoms without a moment are left out of the moment list.</li>
+  <li>POSCAR, CIF and XYZ files cannot hold moments. If a structure has moments and you save in one of those formats, Bloch warns you that they were not written.</li>
+  <li>Saving over the original <code>.mcif</code> asks first, because the file's own symmetry operators are replaced by P1.</li>
+</ul>
+
+<h3>VASP MAGMOM</h3>
+<p>Under <span class="ui">For VASP (INCAR)</span>, <span class="ui">Copy MAGMOM</span> puts an INCAR line on the clipboard for a collinear run, one signed number per atom in the order the POSCAR will list them, with runs written the short way (<code>4*5 4*-5 8*0</code>). If the moments are not all along one axis it says so. <span class="ui">Copy MAGMOM (non-collinear)</span> writes three Cartesian numbers per atom, for <code>LNONCOLLINEAR = .TRUE.</code>. Atoms without a moment get 0. Paste the line into your INCAR with the POSCAR you save from the same tab.</p>
+
+<!-- ============================================================ PROJECTION -->
+<h2 id="proj">2D projection</h2>
+<p>The 2D projection shows the structure flattened along your viewing direction, with atoms as coloured discs in the same colours as the 3D view. It is useful for comparing with TEM along a zone axis, for checking registry in slabs, and for figures.</p>
+<ul>
+  <li>Open it with <span class="ui">Edit ▸ 2D Projection</span> (<kbd>⌥⌘P</kbd>) in the Mac app, or the <span class="ui">2D</span> button in the view bar in a browser. The window splits into the 3D view and the projection. Drag the divider to resize.</li>
+  <li>The projection follows the 3D view. Turn the crystal, or use the Views panel, and it updates.</li>
+  <li>When you look along a lattice direction (a zone axis), the pane names it (for example <i>along [010]</i>) and shows an exactly periodic tiling of the projected cell. Along any other direction it shows a finite block of crystal.</li>
+  <li><b>Scroll</b> to zoom, <b>drag</b> to pan, <b>double-click</b> to fit.</li>
+  <li><span class="ui">PNG</span> and <span class="ui">SVG</span> in the pane header save the picture. SVG is a vector drawing you can edit in Illustrator or Inkscape.</li>
+</ul>
+<figure>
+  <img src="img/projection.png" alt="Split view: 3D view on the left and the 2D projection along [010] on the right">
+  <figcaption>The 3D view and the 2D projection along [010]. Hf is blue, O is red.</figcaption>
+</figure>
+<h3>Projected distances</h3>
+<p>With the <a href="#measure">Measure</a> tool active, the last two atoms you click in the 3D view also show their <b>projected distance</b> in the 2D pane as a single number, with a ring around each atom and a line between them. This overlay is not included in PNG or SVG exports.</p>
+<div class="note"><b>Not included.</b> The projection shows atoms only: no depth window, no extra graphics, and no STEM image simulation.</div>
+
+<!-- ============================================================ SELECT -->
+<h2 id="select">Selecting atoms</h2>
+<p>The <span class="ui">Selection</span> card at the top of the Edit tab shows how many atoms are selected. Selected atoms are drawn with a bright ring.</p>
+<figure>
+  <img src="img/select.png" alt="Region select tool with the region bar at the top left and five atoms selected">
+  <figcaption>The Region tool with its options at the top left.</figcaption>
+</figure>
+
+<h3>Ways to select</h3>
+<table>
+  <tr><th>How</th><th>Result</th></tr>
+  <tr><td>Click an atom</td><td>Selects it alone.</td></tr>
+  <tr><td><kbd>⇧</kbd>-click, or <kbd>⌘</kbd>-click</td><td>Adds or removes that atom.</td></tr>
+  <tr><td>Click empty space</td><td>Clears the selection.</td></tr>
+  <tr><td>Double-click an atom</td><td>Selects its whole bonded cluster (a molecule, or a connected framework).</td></tr>
+  <tr><td><kbd>⇧</kbd>-drag, in any tool</td><td>Draws a <b>box</b> and adds what is inside it.</td></tr>
+  <tr><td><kbd>⌥</kbd>-drag, in any tool</td><td>Draws a <b>free-hand lasso</b> and adds what is inside it.</td></tr>
+  <tr><td>The Region tool (<kbd>B</kbd> box, <kbd>L</kbd> lasso)</td><td>Dragging draws the shape directly. See below.</td></tr>
+  <tr><td>Element chips</td><td>Click <span class="ui">Hf 4</span> or <span class="ui">O 8</span> to select all atoms of that element. <kbd>⇧</kbd>-click adds.</td></tr>
+  <tr><td><span class="ui">All</span> · <span class="ui">None</span> · <span class="ui">Invert</span></td><td>Also <kbd>⌘A</kbd>, <kbd>Esc</kbd>, <kbd>⌘I</kbd>.</td></tr>
+  <tr><td><span class="ui">Grow</span></td><td>Adds every atom bonded to the current selection. Press it repeatedly to grow outward shell by shell.</td></tr>
+  <tr><td><span class="ui">Freeze atoms ▸ Select by position</span></td><td>Selects atoms in a range of x, y or z, in Å or fractional coordinates.</td></tr>
+  <tr><td>Rows in the atom table</td><td>Click a row to select that atom (see below).</td></tr>
+</table>
+
+<h3>The Region tool</h3>
+<p>Press <kbd>B</kbd> or <kbd>L</kbd>, or click the dashed-box icon. A bar appears at the top left of the 3D view:</p>
+<ul>
+  <li><b>Box</b> or <b>Free</b> chooses the shape (<kbd>B</kbd> and <kbd>L</kbd> switch directly).</li>
+  <li><b>New</b>, <b>Add</b> or <b>Subtract</b> chooses what the next region does to the current selection. Holding <kbd>⇧</kbd> adds and <kbd>⌥</kbd> subtracts, whatever the bar says.</li>
+  <li><b>Visible only</b> selects only atoms you can actually see. By default a region also selects atoms hidden behind other atoms along the view direction, which is what you want to select a whole column or layer; tick this to select just the front.</li>
+</ul>
+<div class="note"><b>Tip.</b> To select a whole layer of a slab, look along the layer (for example press <kbd>1</kbd>) so it appears as a line, and box-select it. Use <span class="ui">Freeze atoms ▸ Select by position</span> if you want exact heights.</div>
+
+<!-- ============================================================ EDIT -->
+<h2 id="edit">Editing atoms</h2>
+<p>Everything in this section works on the current selection and can be undone with <kbd>⌘Z</kbd>.</p>
+
+<div class="side">
+  <div>
+    <h3>Modify selection</h3>
+    <ul>
+      <li><b>Delete</b> (<kbd>Delete</kbd> or <kbd>⌫</kbd>) removes the selected atoms. The keys are ignored while the Measure tool is active so you cannot delete atoms by accident; the button still works.</li>
+      <li><b>Duplicate</b> (<kbd>⌘D</kbd>) copies the selected atoms, offset by 0.6 Å along x, y and z so you can see them, and selects the copies. Drag or type to place them.</li>
+      <li><b>Focus</b> (<kbd>F</kbd>) zooms to the selection.</li>
+      <li><b>Colour…</b> jumps to the Selected atoms card in the Look tab.</li>
+      <li><b>Change element</b>: type a symbol (for example <code>Zr</code>) and press <span class="ui">Apply</span> or <kbd>Enter</kbd>. The suggestion list helps; anything that is not an element is rejected.</li>
+    </ul>
+    <h3>Position of the selection centroid</h3>
+    <p>The centre of the selected atoms in Cartesian Å (<b>x y z</b>) and in fractional coordinates (<b>a b c</b>). Type new values, press <kbd>Enter</kbd> or leave the field, and the whole selection moves so that its centroid is there.</p>
+  </div>
+  <figure><img src="img/edit-modify.png" alt="The Modify selection card"><figcaption>Modify selection.</figcaption></figure>
+</div>
+
+<h3>Translate by</h3>
+<p>Enter Δx, Δy, Δz, choose <span class="ui">Å</span> or <span class="ui">frac</span> (fractions of the lattice vectors) and press <span class="ui">Move</span>. In fractional mode, <code>1/2</code> in Δc moves the selection half-way up the c axis.</p>
+
+<h3>Rotate about centroid</h3>
+<p>Pick an axis: the Cartesian <span class="ui">x</span>, <span class="ui">y</span> or <span class="ui">z</span> axes, the <span class="ui">view axis</span> (the direction you are looking), or the lattice vectors <span class="ui">a</span>, <span class="ui">b</span>, <span class="ui">c</span>. Set the step, then press <span class="ui">⟲ +</span> (counter-clockwise seen from the axis tip) or <span class="ui">− ⟳</span>. The preset chips set the step to 5, 15, 45 or 90°. The rotation pivots about the centroid of the selection.</p>
+
+<h3>Mirror</h3>
+<p><span class="ui">Mirror ⟂ x / y / z</span> reflects the selection through a plane perpendicular to that axis, passing through its centroid.</p>
+
+<h3>Arrow-key step and drag snap</h3>
+<ul>
+  <li><b>Arrow-key step</b> is the distance the arrow keys nudge the selection (default 0.1 Å). The arrows move it in the plane of the screen and <kbd>PgUp</kbd>/<kbd>PgDn</kbd> move it toward or away from you. <kbd>⇧</kbd> multiplies the step by 10, <kbd>⌥</kbd> by 0.1.</li>
+  <li><b>Drag snap</b> rounds mouse-drag movements to multiples of the value (in Å). 0 means off.</li>
+</ul>
+
+<h3>Moving and rotating with the mouse</h3>
+<ul>
+  <li><b>Move</b> (<kbd>G</kbd>): with atoms selected, drag any selected atom to move the whole selection in the screen plane, or drag an arrow on the gizmo to move along one axis. With nothing selected, dragging just pans the view.</li>
+  <li><b>Rotate</b> (<kbd>R</kbd>): a rotation gizmo appears on the selection; drag a ring to rotate about that axis.</li>
+</ul>
+
+<h3>Add atom</h3>
+<p>Type an element and press <span class="ui">Add at selection / cell centre</span>. The new atom appears at the centroid of the selection (or the cell centre if nothing is selected) and is selected so you can move it right away.</p>
+
+<h3>The atom table</h3>
+<div class="side left">
+  <figure><img src="img/edit-atoms.png" alt="The Atoms table"><figcaption>The editable atom table.</figcaption></figure>
+  <div>
+    <p>At the bottom of the Edit tab is a table of every atom: number, element, position, and freeze flags.</p>
+    <ul>
+      <li>Switch between <span class="ui">Fractional</span> and <span class="ui">Cartesian Å</span> coordinates.</li>
+      <li>Click a row to select that atom (<kbd>⇧</kbd>-click or <kbd>⌘</kbd>-click toggles). Selected rows are highlighted, and selecting atoms in the 3D view scrolls the table to them.</li>
+      <li>For large structures the table lists the first 800 atoms; use selection and the fields above for the rest.</li>
+      <li>Edit an element or a coordinate directly in its cell. Coordinates accept maths such as <code>1/3</code>.</li>
+      <li>The <b>Fix</b> column shows <code>xyz</code>-style letters for the axes that are frozen.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Tidy tools (Cell tab)</h3>
+<ul>
+  <li><span class="ui">Wrap into cell</span> brings every atom inside the unit cell.</li>
+  <li><span class="ui">Centre selection</span> shifts <i>all</i> atoms so the selection sits in the middle of the cell. Handy for centring a slab in vacuum.</li>
+  <li><span class="ui">Merge atoms closer than</span> removes atoms that overlap within a distance (default 0.3 Å), including across the cell boundary. Bloch reports how many were removed.</li>
+</ul>
+
+<!-- ============================================================ MATH -->
+<h2 id="math">Maths in number fields</h2>
+<p>Almost every number field accepts a small calculator expression instead of a plain number: positions, Δ values, rotation steps, lattice parameters, vacuum, view directions, Miller indices and so on.</p>
+<table>
+  <tr><th>You type</th><th>You get</th></tr>
+  <tr><td><code>2*0.35</code></td><td>0.7</td></tr>
+  <tr><td><code>1/3</code></td><td>0.333333…</td></tr>
+  <tr><td><code>sqrt(2)/2</code></td><td>0.7071…</td></tr>
+  <tr><td><code>sin(30*pi/180)</code></td><td>0.5</td></tr>
+  <tr><td><code>a/2</code>, <code>-c/4+0.1</code></td><td>In length fields (those labelled Å), <code>a</code>, <code>b</code> and <code>c</code> are the current cell lengths.</td></tr>
+</table>
+<p>Supported: <code>+ − × ÷ ^</code> and parentheses, the constants <code>pi</code> and <code>e</code>, and the functions <code>sqrt abs sin cos tan asin acos atan exp ln log deg rad</code>. Trigonometry works in <b>radians</b>; use <code>rad(30)</code> or <code>30*pi/180</code> for degrees. A decimal comma is accepted. If Bloch cannot read what you typed, the field turns red and a message appears; nothing changes.</p>
+
+<!-- ============================================================ FREEZE -->
+<h2 id="freeze">Freezing atoms (selective dynamics)</h2>
+<p>For VASP relaxations you often need to hold some atoms in place. Bloch stores this as a property of each atom and writes it as <code>Selective dynamics</code> with <code>T</code>/<code>F</code> flags when you save a POSCAR.</p>
+<div class="side">
+  <div>
+    <ol class="steps">
+      <li>Select the atoms to hold (for example with <span class="ui">Select by position</span>: z from 0 to 6 Å, then press <span class="ui">Select</span>).</li>
+      <li>Press <span class="ui">Freeze</span> to fix all three directions. Frozen atoms get a ring in the 3D view.</li>
+      <li>Save as POSCAR. Frozen atoms are written with <code>F F F</code>.</li>
+    </ol>
+    <ul>
+      <li><b>Fix along x / y / z</b>: tick or untick an axis to fix or free just that axis for the selected atoms (for example z only). A half-filled box means the selection is mixed.</li>
+      <li><span class="ui">Unfreeze</span> frees the selected atoms. <span class="ui">Select frozen</span> selects all frozen atoms. <span class="ui">Clear all freezes</span> removes every flag (it asks first).</li>
+      <li><span class="ui">Select by position</span> works in Å or fractional coordinates along x, y or z, with <span class="ui">Select</span> (replace) or <span class="ui">Add to selection</span>.</li>
+      <li>The ring colour tells you the state: <b>blue</b> = all axes fixed, <b>orange</b> = some axes fixed. You can turn the rings off under <span class="ui">Look ▸ Scene</span>.</li>
+    </ul>
+  </div>
+  <figure><img src="img/freeze.png" alt="Frozen atoms marked in a fluorite HfO2 cell"><figcaption>Frozen atoms in a 2 × 2 × 2 fluorite cell.</figcaption></figure>
+</div>
+<p>The slab builder can also freeze bottom and top layers automatically; see <a href="#slab">Surface slabs</a>.</p>
+
+<!-- ============================================================ CELL -->
+<h2 id="cell">Cell and supercells</h2>
+
+<h3>Supercell</h3>
+<figure>
+  <img src="img/cell-supercell.png" alt="Cell tab with a 2×2×1 supercell previewed in orange">
+  <figcaption>A 2 × 2 × 1 supercell. The orange outline shows the new cell before you build it.</figcaption>
+</figure>
+<ul>
+  <li><b>Simple repeats.</b> Use the − and + buttons (or type) for a, b and c. The new length of each axis appears next to it.</li>
+  <li><b>Presets.</b> The <span class="ui">Presets</span> menu has 2 × 2 × 2 and 2 × 2 × 1.</li>
+  <li><b>Auto.</b> <span class="ui">Make every height ≥ 10 Å</span> + <span class="ui">Auto</span> picks repeats so the cell is at least that thick in every direction. <span class="ui">Reset</span> goes back to 1 × 1 × 1.</li>
+  <li><b>Transformation matrix.</b> For non-diagonal supercells (for example √2 × √2, or primitive to conventional) edit the integer matrix directly. <b>Each row is a new lattice vector written in terms of the old a, b, c.</b> For example a diagonal matrix <code>2 0 0 / 0 2 0 / 0 0 1</code> gives 2 × 2 × 1; the rows <code>1 1 0 / −1 1 0 / 0 0 1</code> give a √2 × √2 cell. The determinant must be a positive integer.</li>
+  <li>The preview box shows the number of cells, atoms, the new volume and the new a, b, c, α, β, γ.</li>
+  <li>Press <span class="ui">Make supercell</span> to apply. It is one undo step.</li>
+</ul>
+
+<h3>Lattice parameters</h3>
+<p>Edit a, b, c, α, β, γ and press <span class="ui">Apply lattice</span>. Fractional coordinates are kept, so atoms stretch with the cell. Useful for applying strain.</p>
+
+<h3>Display range</h3>
+<div class="side">
+  <div>
+    <p>Controls which part of space is drawn, in fractional coordinates. The default is 0 to 1 along each axis, which is exactly one cell. This changes what you see, not the structure.</p>
+    <ul>
+      <li><span class="ui">1×1×1</span>, <span class="ui">2×2×2</span> and <span class="ui">3×3×3</span> set it quickly. Drawing more cells repeats the atoms for display only.</li>
+      <li><span class="ui">Edges ±0.1</span> widens the range by 0.1 on each side so atoms lying on the cell faces and edges are drawn.</li>
+      <li><span class="ui">Wrap atoms into display range</span> wraps every atom into the range.</li>
+      <li><span class="ui">Complete bonds across the boundary</span> draws the atoms at the other end of cut bonds.</li>
+    </ul>
+  </div>
+  <figure><img src="img/cell-range.png" alt="Display range card"><figcaption>Display range.</figcaption></figure>
+</div>
+
+<!-- ============================================================ MEASURE -->
+<h2 id="measure">Measuring</h2>
+<p>Press <kbd>M</kbd> (or click the ruler icon) and click atoms in the order you want. A bold box appears at the top right and the measurement is drawn on the structure. Measuring never changes your selection.</p>
+
+<h3>Path mode</h3>
+<figure>
+  <img src="img/measure.png" alt="Measure box showing a Hf–O–Hf path with distances and an angle">
+  <figcaption>Three atoms picked: total path length, angle, each bond length with its vector, and end-to-end distance.</figcaption>
+</figure>
+<table>
+  <tr><th>Atoms clicked</th><th>You get</th></tr>
+  <tr><td>1</td><td>The atom's Cartesian position (Å) and fractional position.</td></tr>
+  <tr><td>2</td><td>The <b>distance</b>, the vector Δx Δy Δz, and the vector in lattice units (Δa Δb Δc).</td></tr>
+  <tr><td>3</td><td>Also the bond <b>angle</b> at the middle atom.</td></tr>
+  <tr><td>4</td><td>Also the <b>dihedral</b> angle.</td></tr>
+  <tr><td>more</td><td>A chain: total path length, every angle, every bond with its vector, end-to-end distance, and every dihedral.</td></tr>
+</table>
+<ul>
+  <li><b>Copy</b> puts <b>only the headline number</b> (the distance, or the total path length) on the clipboard, ready to paste.</li>
+  <li><b>Clear</b> (<kbd>Esc</kbd>) starts again. Click the <span class="ui">Measure</span> title to collapse the box to its headline.</li>
+  <li><b>Use nearest periodic image</b>: when ticked, each atom after the first is replaced by the periodic copy closest to the one before it, so you get the shortest distance through the cell boundary. Leave it off to measure between the exact atoms you clicked.</li>
+  <li>With some atoms selected and nothing picked, <span class="ui">Measure the N selected atoms</span> loads the selection into the measurement.</li>
+  <li>You can pick periodic copies drawn at the cell edge as well as the atoms inside; Bloch keeps track of which image you clicked.</li>
+</ul>
+
+<h3>Centroid mode</h3>
+<p>Switch to <span class="ui">Centroid</span> at the top of the box. Click atoms to add them to a set (click a picked atom again to remove it). Bloch shows the <b>centroid</b> of the set, in Å and fractional, marked with a ✕ in the 3D view.</p>
+<figure>
+  <img src="img/measure-centroid.png" alt="Measure box in Centroid mode">
+  <figcaption>Centroid mode.</figcaption>
+</figure>
+<ul>
+  <li><span class="ui">Copy</span> at the top copies the Cartesian position. <span class="ui">Copy x y z</span> and <span class="ui">Copy a b c</span> copy the position in Å or in fractional coordinates.</li>
+  <li><span class="ui">Select these atoms</span> turns the set into a selection.</li>
+  <li><span class="ui">Move selection here</span> shifts the selected atoms so their centre lands on the marked point (it needs a selection).</li>
+  <li><span class="ui">Add atom here</span>, with an element box beside it, creates a new atom exactly at the centroid. Useful for placing an interstitial or an adsorbate at the centre of a polyhedron or a ring.</li>
+</ul>
+
+<!-- ============================================================ SYMMETRY -->
+<h2 id="symmetry">Symmetry</h2>
+<p>Symmetry tools live at the bottom of the <span class="ui">Cell</span> tab, under the <b>Symmetry</b> heading. Bloch uses the <i>moyo</i> library (the Rust successor to spglib), running inside the app. The space group is also shown in the status bar; click it to jump to the details.</p>
+<div class="side">
+  <div>
+    <h3>Space group</h3>
+    <p>Shows the Hermann–Mauguin symbol and number, crystal system, point group, Pearson symbol, Hall symbol, the number of operations and the number of equivalent sets.</p>
+    <ul>
+      <li><b>Tolerance</b> sets how closely atoms must match under an operation. The default is 0.005 Å. Loosen it for slightly distorted structures; tighten it to separate nearly-equal sites.</li>
+      <li><b>Analyze</b> runs the search. With <span class="ui">Re-check after every edit</span> ticked, it re-runs after each change. For more than 2500 atoms, Bloch waits until you press <span class="ui">Analyze</span>.</li>
+    </ul>
+  </div>
+  <figure><img src="img/sym-top.png" alt="Space group card"><figcaption>Space group and symmetry cards.</figcaption></figure>
+</div>
+
+<h3>Equivalent sites</h3>
+<p>Lists each set of symmetry-equivalent atoms with its Wyckoff letter, site symmetry and size. <span class="ui">Colour atoms by equivalent set</span> shows them in different colours; <span class="ui">Select equivalent atoms</span> selects every atom equivalent to your current selection.</p>
+
+<h3>Symmetry-locked editing</h3>
+<p>Turn on <span class="ui">Lock symmetry</span> (or press <kbd>S</kbd>, or click the padlock tool). While locked, every edit follows the symmetry:</p>
+<ul>
+  <li>Moving an atom by dragging, arrow keys, numbers or rotation moves <b>all of its symmetry images</b> too, so the space group is preserved.</li>
+  <li>Atoms on special positions only slide in directions their site symmetry allows.</li>
+  <li>Changing an element, deleting or adding an atom acts on the <b>whole equivalent set</b>.</li>
+</ul>
+<p>A banner at the top of the Edit tab tells you the lock is on, with an <span class="ui">Unlock</span> button.</p>
+
+<h3>Symmetrize and standard cells</h3>
+<ul>
+  <li><span class="ui">Symmetrize in place</span> snaps a slightly distorted structure onto the exact symmetry found at the current tolerance. By default it also idealizes the cell (a = b, 90° angles and so on); untick <span class="ui">Also idealize the cell</span> to leave the cell alone. One undo step.</li>
+  <li><span class="ui">→ Standard conventional cell</span> and <span class="ui">→ Standard primitive cell</span> replace the structure with the standardized setting.</li>
+  <li>The <b>Operations</b> card lists every symmetry operation.</li>
+</ul>
+
+<!-- ============================================================ SLAB -->
+<h2 id="slab">Surface slabs</h2>
+<p><span class="ui">Build ▸ Surface slab</span> cuts the structure in the <b>current tab</b> along a crystal plane and opens the slab in a <b>new tab</b>, ready to use for a relaxation.</p>
+<figure>
+  <img src="img/slab.png" alt="Slab builder showing the (111) planes, the cut and the normal in SrTiO3">
+  <figcaption>Building a (111) slab of SrTiO₃. The pink arrow is the surface normal, blue shows the (111) planes and orange the termination cut.</figcaption>
+</figure>
+<div class="side">
+  <div>
+    <ol class="steps">
+      <li><b>Pick the plane.</b> Type h, k, l or use the chips (100, 010, 001, 110, 101, 011, 111). Planes and the surface normal are drawn in the 3D view and the view turns so the normal points up (<span class="ui">Auto-orient</span>; <span class="ui">Orient now</span> repeats it).</li>
+      <li><b>Read the info box.</b> It shows the plane spacing d, the number of layers per period and the in-plane surface cell (a′, b′, γ and area).</li>
+      <li><b>Layer tolerance.</b> Atoms closer than this along the normal count as one layer. Raise it for buckled layers.</li>
+      <li><b>Choose a termination.</b> Every distinct way to cut is listed with its cleavage gap, the number of broken bonds per cell and per Å², using your bond rules from the Neigh tab. Click one. A ★ marks the terminations with the fewest broken bonds.</li>
+      <li><b>Size.</b> Set the thickness in <b>Layers</b> or in <b>Å</b>. <span class="ui">Same layer on both faces</span> makes a symmetric slab (it may change the stoichiometry).</li>
+      <li><b>Vacuum.</b> The vacuum thickness in Å, with the slab centred or at the bottom.</li>
+      <li><b>In-plane ×</b> repeats the surface cell for a bigger area.</li>
+      <li><b>Freeze for relaxation.</b> Number of bottom and top layers to freeze with selective dynamics.</li>
+      <li>Press <span class="ui">Build slab in new tab</span>. The result card shows the formula, atom count and cell height.</li>
+    </ol>
+  </div>
+  <figure><img src="img/slab-panel.png" alt="Slab builder panel"><figcaption>Slab builder.</figcaption></figure>
+</div>
+<ul>
+  <li>The slab cell is rotated so the <b>surface normal is along z</b> and the in-plane vectors lie in the xy plane, as VASP calculations expect.</li>
+  <li>The original structure tab is left untouched.</li>
+</ul>
+<div class="warn"><b>Check before running.</b> Bloch does not check polar-surface dipoles or reconstructions. It tells you the bond counts, not whether the termination is stable.</div>
+
+<!-- ============================================================ IFACE -->
+<h2 id="iface">Interfaces</h2>
+<p><span class="ui">Build ▸ Interface</span> stacks two slabs into one cell, finding in-plane supercells that match with the smallest strain. Both slabs must be open in tabs, with the surface normal along c (the slab builder produces these).</p>
+<figure>
+  <img src="img/iface.png" alt="Interface builder with a list of matching supercells and the built interface">
+  <figcaption>Matches are listed by strain. Choosing one and pressing Build opens the stacked cell in its own tab.</figcaption>
+</figure>
+<div class="side">
+  <div>
+    <ol class="steps">
+      <li><b>Pick the slabs.</b> <span class="ui">Bottom slab</span> keeps its cell; <span class="ui">Top slab</span> is rotated, strained and placed on top. The info box describes both.</li>
+      <li><b>Match the cells.</b>
+        <ul>
+          <li><span class="ui">Find matches</span> searches in-plane supercells of both slabs, including rotation of the top slab. Set the <b>max strain</b> (%), the <b>cell size</b> limit (how many times larger than the original cell) and <b>max atoms</b>, then press <span class="ui">Find matches</span>. Each result shows the strain, the rotation (with equivalent rotations grouped), the repeats for each slab, and the atom count and area. Click one.</li>
+          <li><span class="ui">Manual</span> lets you type the repeats for each slab and a rotation angle of the top slab.</li>
+        </ul></li>
+      <li><b>Strain sharing.</b> The slider decides who takes the strain. 0% puts all of it on the top slab (a film on a substrate). 100% puts it all on the bottom one.</li>
+      <li><b>Stacking.</b> Set the <b>Gap</b> between the facing atomic planes, or tick <span class="ui">Solve the gap</span> and give the shortest bottom–top distance you want. Set the <b>Vacuum</b> (0 gives a periodic stack) and an in-plane <b>Shift</b> of the top slab as fractions of the cell (a, b), to try different registries.</li>
+      <li><b>Build.</b> <span class="ui">Build interface in new tab</span> opens the result. With <span class="ui">Replace the previous interface tab</span> ticked, changing a setting and building again updates the same tab instead of piling up new ones.</li>
+    </ol>
+  </div>
+  <figure><img src="img/iface-panel.png" alt="Interface builder panel"><figcaption>Interface builder.</figcaption></figure>
+</div>
+<div class="warn"><b>Not included.</b> Bloch does not compute energies for interfaces, check polar-interface dipoles, or scan registries automatically (use <span class="ui">Shift top</span> by hand). Strain is applied in-plane only.</div>
+
+<!-- ============================================================ KEYS -->
+<h2 id="keys">Keyboard shortcuts</h2>
+<p>On Windows and Linux (browser version), use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd> and <kbd>Alt</kbd> in place of <kbd>⌥</kbd>. Press <kbd>?</kbd> in the app to see this list. In any browser, <kbd>⌘T</kbd>, <kbd>⌘W</kbd> and <kbd>⌃Tab</kbd> belong to the browser; use the <span class="ui">+</span> button and the <span class="ui">×</span> on a tab instead.</p>
+
+<h3>Tools</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>V</kbd></td><td>Select / orbit</td></tr>
+  <tr><td><kbd>B</kbd> · <kbd>L</kbd></td><td>Region select: box · free-hand lasso</td></tr>
+  <tr><td><kbd>H</kbd></td><td>Pan</td></tr>
+  <tr><td><kbd>G</kbd></td><td>Move atoms (pans when nothing is selected)</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Rotate the selected atoms</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Measure</td></tr>
+  <tr><td><kbd>S</kbd></td><td>Symmetry lock</td></tr>
+  <tr><td><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></td><td>Lock mouse rotation to a screen axis (press again to free)</td></tr>
+</table>
+
+<h3>Selection and editing</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>⌘A</kbd> · <kbd>⌘I</kbd> · <kbd>Esc</kbd></td><td>Select all · invert · clear selection and return to Select</td></tr>
+  <tr><td><kbd>⇧</kbd>-drag · <kbd>⌥</kbd>-drag</td><td>Add by box · add by lasso (any tool)</td></tr>
+  <tr><td>double-click</td><td>Select the bonded cluster</td></tr>
+  <tr><td><kbd>Delete</kbd> / <kbd>⌫</kbd></td><td>Delete the selection</td></tr>
+  <tr><td><kbd>⌘D</kbd></td><td>Duplicate the selection</td></tr>
+  <tr><td><kbd>F</kbd></td><td>Zoom to the selection</td></tr>
+  <tr><td>Arrow keys · <kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>Nudge the selection (<kbd>⇧</kbd> ×10, <kbd>⌥</kbd> ×0.1)</td></tr>
+  <tr><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td><td>Undo · redo</td></tr>
+</table>
+
+<h3>View</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Look along a, b, c (<kbd>⇧</kbd> for the other side)</td></tr>
+  <tr><td><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></td><td>Look along the normal to bc, ca, ab</td></tr>
+  <tr><td><kbd>I</kbd> · <kbd>0</kbd></td><td>Iso view · fit to window</td></tr>
+  <tr><td><kbd>P</kbd></td><td>Perspective / orthographic</td></tr>
+  <tr><td><kbd>⌥</kbd> + arrows · <kbd>⌥</kbd> + <kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>Rotate the view by one step (no selection)</td></tr>
+  <tr><td><kbd>⌥⌘P</kbd></td><td>2D projection on/off</td></tr>
+  <tr><td><kbd>⇧⌘B</kbd> · <kbd>⇧⌘L</kbd></td><td>Black · white background (Mac app)</td></tr>
+  <tr><td>scroll · right-drag</td><td>Zoom · pan</td></tr>
+</table>
+
+<h3>Files and tabs</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>⌘O</kbd></td><td>Open…</td></tr>
+  <tr><td><kbd>⌘S</kbd> · <kbd>⇧⌘S</kbd></td><td>Save · Save As…</td></tr>
+  <tr><td><kbd>⌘T</kbd> · <kbd>⌘W</kbd></td><td>New tab · close tab</td></tr>
+  <tr><td><kbd>⌃Tab</kbd> · <kbd>⌃⇧Tab</kbd></td><td>Next · previous tab</td></tr>
+  <tr><td><kbd>⇧⌘C</kbd></td><td>Atom colours…</td></tr>
+  <tr><td><kbd>?</kbd></td><td>Show the shortcut list</td></tr>
+</table>
+<p>Single-letter shortcuts are ignored while you are typing in a text field. Press <kbd>Esc</kbd> to leave the field.</p>
+
+<!-- ============================================================ FORMATS -->
+<h2 id="formats">File formats</h2>
+<table>
+  <tr><th>Format</th><th>Read</th><th>Write</th><th>Notes</th></tr>
+  <tr><td>CIF (<code>.cif</code>)</td><td>yes</td><td>yes (P1)</td><td>Symmetry is expanded from the listed operators into explicit atoms. Writing gives P1: all atoms listed; no symmetry operators, labels or occupancies.</td></tr>
+  <tr><td>Magnetic CIF (<code>.mcif</code>)</td><td>yes</td><td>yes (P1)</td><td>Magnetic operators with time reversal and the <code>crystalaxis</code> moments are read. Writing gives P1 with explicit moments. Incommensurate (modulated) files are not drawn.</td></tr>
+  <tr><td>VASP POSCAR / CONTCAR (<code>POSCAR</code>, <code>CONTCAR</code>, <code>.vasp</code>)</td><td>yes</td><td>yes</td><td>Direct or Cartesian coordinates. Selective-dynamics flags are read and written.</td></tr>
+  <tr><td>VASP volumetric (<code>CHGCAR</code>, <code>CHG</code>, <code>PARCHG</code>, <code>LOCPOT</code>, <code>ELFCAR</code>)</td><td>yes</td><td>structure only</td><td>The structure and the density grid are read. Only the structure can be written.</td></tr>
+  <tr><td>Gaussian cube (<code>.cube</code>, <code>.cub</code>)</td><td>yes</td><td>structure only</td><td>Density grid read; units are shown as a.u.</td></tr>
+  <tr><td>XYZ / extended XYZ (<code>.xyz</code>, <code>.extxyz</code>)</td><td>yes</td><td>yes (extXYZ)</td><td>Periodic if a lattice is given.</td></tr>
+</table>
+<p>The format is chosen from the <b>file name</b> when saving. Files whose names are not recognised are treated as POSCAR. Units are always Å and degrees.</p>
+
+<!-- ============================================================ LIMITS -->
+<h2 id="limits">Known limits</h2>
+<p>Bloch is a test build. These are things it does not do (yet), so you do not need to report them as bugs:</p>
+<ul>
+  <li><b>Interfaces:</b> no energies, no polar-interface dipole check, no automatic registry scan, in-plane strain only.</li>
+  <li><b>Slabs:</b> no polar-surface dipole check and no reconstructions.</li>
+  <li><b>CIF:</b> symmetry is applied from the listed operators only (there is no lookup from the Hermann–Mauguin symbol alone). Partial occupancies are drawn at full occupancy. Writing is P1 only.</li>
+  <li><b>Magnetic CIF:</b> files are read with their symmetry but written back in P1 only; the magnetic space-group symbol is not kept. Modulated (incommensurate) structures are not drawn. The symmetry detector ignores moments, so the space group shown is the structural one.</li>
+  <li><b>Density:</b> density grids are not written back; there are no 2D slices or line profiles.</li>
+  <li><b>Measure:</b> the centroid is the plain geometric average of positions, not mass-weighted.</li>
+  <li><b>2D projection:</b> atoms only. No STEM image simulation.</li>
+  <li><b>Lattice planes</b> as a standalone tool (like VESTA's) are not built yet.</li>
+  <li><b>Size:</b> comfortable up to about 5000 atoms. Larger structures still work but get slower, and the symmetry search waits for you to press Analyze above 2500 atoms.</li>
+  <li><b>Mac app:</b> Apple Silicon only, and not yet notarized.</li>
+</ul>
+
+<!-- ============================================================ HELP -->
+<h2 id="help">Troubleshooting and feedback</h2>
+<dl class="faq">
+  <dt>macOS says Bloch “cannot be opened”.</dt>
+  <dd>The test build is not notarized. See <a href="#install">Install and first launch</a>: use <span class="ui">System Settings ▸ Privacy &amp; Security ▸ Open Anyway</span>.</dd>
+
+  <dt>I cannot select my <code>POSCAR</code> or <code>CONTCAR</code> in the Open dialog.</dt>
+  <dd>Use <span class="ui">Open…</span> inside Bloch (not a different app's dialog). It has no file-type filter. If you still cannot, drop the file onto the window.</dd>
+
+  <dt>Save does nothing, or asks me for a new name.</dt>
+  <dd>A tab with no file behind it, a density file, or a browser session always uses Save As. See <a href="#files">Saving</a>.</dd>
+
+  <dt>All the atoms in my structure have the wrong colour.</dt>
+  <dd>Colours are global. Check <span class="ui">View ▸ Atom Colours…</span> for an element you changed earlier and press <span class="ui">Reset all colours</span>.</dd>
+
+  <dt>Atoms I deleted came back, or a number field turned red.</dt>
+  <dd>Red means Bloch could not read the expression and ignored it; fix it and press <kbd>Enter</kbd>. Use <kbd>⌘Z</kbd> to undo edits; each tab has its own history, so check you are on the right tab.</dd>
+
+  <dt>Atoms seem to be missing at the cell edge.</dt>
+  <dd>Look at <span class="ui">Cell ▸ Display range</span>. The default shows exactly one cell (0 to 1), so atoms sitting just outside it are not drawn. Press <span class="ui">Edges ±0.1</span> to include atoms on the faces and edges, or <span class="ui">2×2×2</span> to see more.</dd>
+
+  <dt>There are no bonds, or too many.</dt>
+  <dd>Open <span class="ui">Neigh ▸ Bonds</span> and change the max distance for the pair, or move the <b>Auto length ×</b> slider.</dd>
+
+  <dt>The space group looks wrong or says there is no symmetry.</dt>
+  <dd>Raise the <b>Tolerance</b> slider in the Space group card and press <span class="ui">Analyze</span>. Relaxed structures often need 0.01–0.1 Å.</dd>
+
+  <dt>The 3D view is blank or black.</dt>
+  <dd>Press <kbd>0</kbd> to fit. If the file has no atoms the empty-tab message is shown. Try the <span class="ui">View ▸ Reload</span> menu item.</dd>
+</dl>
+
+<h3>Reporting a problem</h3>
+<p>The most useful report has:</p>
+<ol>
+  <li>What you did, step by step, and what you expected.</li>
+  <li>What happened instead (a screenshot helps; <kbd>⇧⌘4</kbd> on a Mac).</li>
+  <li>The file you were working on, if you can share it, or at least its format and size.</li>
+  <li>Bloch's version (<span class="ui">Bloch ▸ About Bloch</span>), your macOS version, and whether you used the app or a browser.</li>
+</ol>
+
+<footer>
+  Bloch 0.4.0 (test build 2). Rendering uses three.js (MIT licence); symmetry analysis uses moyo, from the spglib project (MIT/Apache-2.0).
+</footer>
+</main>
+</div>
+
+<script>
+// highlight the current section in the contents
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#toc a[href^="#"]'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function on(){
+    var y=window.scrollY+90,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s;});
+    links.forEach(function(a){a.classList.remove('on');});
+    if(cur&&map[cur.id])map[cur.id].classList.add('on');
+  }
+  window.addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
+</body>
+</html>
