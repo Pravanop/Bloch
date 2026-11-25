@@ -72,6 +72,8 @@ npm run app          # run the Mac app from source
 npm run build:mac    # dist/Bloch-darwin-arm64/Bloch.app (Apple Silicon, ad-hoc signed)
 npm run dmg          # release/Bloch-<version>-arm64.dmg
 npm run build:mac:universal && npm run dmg:universal   # Apple Silicon + Intel: release/Bloch-<version>-universal.dmg
+# signed + notarized release (needs an Apple Developer ID; setup is described at the top of the script):
+ARCH=universal npm run build:mac && IDENTITY="Developer ID Application: Your Name (TEAMID)" npm run notarize:mac
 npm run build:web    # web-dist/ and Bloch-web.zip, for any static host
 npm run manual:pdf   # docs/Bloch-User-Manual.pdf
 ```

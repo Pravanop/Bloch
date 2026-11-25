@@ -18,6 +18,7 @@
     "dmg": "sh electron/make-dmg.sh dist/Bloch-darwin-arm64/Bloch.app release $npm_package_version",
     "dmg:universal": "sh electron/make-dmg.sh dist/Bloch-darwin-universal/Bloch.app release $npm_package_version universal",
     "build:web": "sh build-web.sh",
+    "notarize:mac": "sh electron/notarize-mac.sh",
     "manual:pdf": "electron electron/make-pdf.cjs"
   },
   "devDependencies": {

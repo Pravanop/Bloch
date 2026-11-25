@@ -16,7 +16,7 @@ cat > "$STAGE/package.json" <<JSON
 { "name": "bloch", "productName": "Bloch", "version": "$VERSION", "main": "electron/main.cjs", "description": "Crystal structure viewer and editor" }
 JSON
 "$SRC/node_modules/.bin/electron-packager" "$STAGE" Bloch --platform=darwin --arch="$ARCH" --out="$OUT" --overwrite \
-  --icon="$SRC/electron/icon.icns" --app-bundle-id=local.bloch.app \
+  --icon="$SRC/electron/icon.icns" --app-bundle-id="${BUNDLE_ID:-io.github.pravanop.bloch}" \
   --extend-info="$SRC/electron/extend-info.plist" --prune=false
 rm -rf "$STAGE"
 # the packager's icon step is flaky on newer macOS: set it by hand, then re-sign ad hoc
