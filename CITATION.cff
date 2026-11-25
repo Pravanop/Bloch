@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Bloch in your work, please cite it as below."
+title: "Bloch: a crystal structure viewer and editor"
+type: software
+version: 0.4.0
+date-released: 2026-11-25
+license: MIT
+authors:
+  - family-names: Omprakash
+    given-names: Pravan
+repository-code: "https://github.com/Pravanop/Bloch"
+abstract: "Bloch is a crystal-structure viewer and editor for the Mac and the browser. It reads and writes CIF, magnetic CIF, POSCAR/CONTCAR and extXYZ, shows charge-density isosurfaces, builds slabs and interfaces, analyses symmetry and edits atoms and magnetic moments."
+keywords:
+  - crystal structure
+  - visualization
+  - VASP
+  - CIF
+  - magnetic CIF

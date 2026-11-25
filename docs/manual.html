@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Bloch User Manual</title>
 <style>
 :root{
@@ -98,7 +97,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 
 <nav class="toc" id="toc">
   <div class="brand">Bloch</div>
-  <div class="ver">User manual · version 0.4.0 (test build 2)</div>
+  <div class="ver">User manual · version 0.4.0</div>
   <ol>
     <li class="grp">Getting started</li>
     <li><a href="#welcome">Welcome</a></li>
@@ -132,6 +131,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
     <li><a href="#formats">File formats</a></li>
     <li><a href="#limits">Known limits</a></li>
     <li><a href="#help">Troubleshooting and feedback</a></li>
+    <li><a href="#cite">Licence and citing Bloch</a></li>
   </ol>
 </nav>
 
@@ -167,13 +167,13 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 
 <h3>The Mac app</h3>
 <ol class="steps">
-  <li>Open the disk image or zip you were sent and drag <span class="ui">Bloch</span> into your <span class="ui">Applications</span> folder.</li>
-  <li>Double-click Bloch. The test build is <b>not yet notarized by Apple</b>, so macOS may say it cannot verify the app. This is expected for this build.</li>
+  <li>Open the downloaded disk image (<code>.dmg</code>) and drag <span class="ui">Bloch</span> into your <span class="ui">Applications</span> folder.</li>
+  <li>Double-click Bloch. Bloch is <b>not yet notarized by Apple</b>, so macOS may say it cannot verify the app. This is expected for now.</li>
   <li>If it is blocked, open <span class="ui">System Settings ▸ Privacy &amp; Security</span>, scroll down to the message about Bloch and press <span class="ui">Open Anyway</span>. You only need to do this once.</li>
 </ol>
 <p>If you prefer Terminal, this removes the download flag from the app and has the same effect:</p>
 <pre><code>xattr -dr com.apple.quarantine /Applications/Bloch.app</code></pre>
-<div class="note"><b>Mac requirements.</b> This test build is for Apple Silicon Macs (M1 and later). It starts with an empty tab.</div>
+<div class="note"><b>Mac requirements.</b> Bloch runs on Apple Silicon and Intel Macs (macOS 11 or later). It starts with an empty tab.</div>
 
 <h3>In a browser (Windows, Linux or Mac)</h3>
 <p>Bloch also runs as a web page, with the same features except the native menus. If you were given a web address, open it in <b>Chrome or Edge</b> (best), or Safari or Firefox. Everything runs inside your browser on your own machine: files you open are read locally and nothing is uploaded.</p>
@@ -877,7 +877,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 
 <!-- ============================================================ LIMITS -->
 <h2 id="limits">Known limits</h2>
-<p>Bloch is a test build. These are things it does not do (yet), so you do not need to report them as bugs:</p>
+<p>Bloch is still young. These are things it does not do (yet), so you do not need to report them as bugs:</p>
 <ul>
   <li><b>Interfaces:</b> no energies, no polar-interface dipole check, no automatic registry scan, in-plane strain only.</li>
   <li><b>Slabs:</b> no polar-surface dipole check and no reconstructions.</li>
@@ -888,14 +888,14 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
   <li><b>2D projection:</b> atoms only. No STEM image simulation.</li>
   <li><b>Lattice planes</b> as a standalone tool (like VESTA's) are not built yet.</li>
   <li><b>Size:</b> comfortable up to about 5000 atoms. Larger structures still work but get slower, and the symmetry search waits for you to press Analyze above 2500 atoms.</li>
-  <li><b>Mac app:</b> Apple Silicon only, and not yet notarized.</li>
+  <li><b>Mac app:</b> not yet notarized (see <a href="#install">Install and first launch</a>). There is no Windows or Linux app yet; use the browser version.</li>
 </ul>
 
 <!-- ============================================================ HELP -->
 <h2 id="help">Troubleshooting and feedback</h2>
 <dl class="faq">
   <dt>macOS says Bloch “cannot be opened”.</dt>
-  <dd>The test build is not notarized. See <a href="#install">Install and first launch</a>: use <span class="ui">System Settings ▸ Privacy &amp; Security ▸ Open Anyway</span>.</dd>
+  <dd>Bloch is not notarized yet. See <a href="#install">Install and first launch</a>: use <span class="ui">System Settings ▸ Privacy &amp; Security ▸ Open Anyway</span>.</dd>
 
   <dt>I cannot select my <code>POSCAR</code> or <code>CONTCAR</code> in the Open dialog.</dt>
   <dd>Use <span class="ui">Open…</span> inside Bloch (not a different app's dialog). It has no file-type filter. If you still cannot, drop the file onto the window.</dd>
@@ -930,9 +930,15 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
   <li>The file you were working on, if you can share it, or at least its format and size.</li>
   <li>Bloch's version (<span class="ui">Bloch ▸ About Bloch</span>), your macOS version, and whether you used the app or a browser.</li>
 </ol>
+<p>Send it as an issue at <b>github.com/Pravanop/Bloch/issues</b>.</p>
+
+<h2 id="cite">Licence and citing Bloch</h2>
+<p>Bloch is free software under the <b>MIT licence</b>. You may use, copy, modify and share it, including in commercial work, as long as the licence notice stays with it. It comes with no warranty: please check structures and files you write before you use them in calculations.</p>
+<p>The source code, releases and issue tracker are at <b>github.com/Pravanop/Bloch</b>. Bug reports and feature requests are welcome there.</p>
+<p>If Bloch helped your research, please cite it. The repository's <code>CITATION.cff</code> file gives a ready-made citation (GitHub shows it under <span class="ui">Cite this repository</span>).</p>
 
 <footer>
-  Bloch 0.4.0 (test build 2). Rendering uses three.js (MIT licence); symmetry analysis uses moyo, from the spglib project (MIT/Apache-2.0).
+  Bloch 0.4.0. Rendering uses three.js (MIT licence); symmetry analysis uses moyo, from the spglib project (MIT/Apache-2.0).
 </footer>
 </main>
 </div>

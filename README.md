@@ -71,10 +71,13 @@ npm start            # browser version at http://localhost:8765
 npm run app          # run the Mac app from source
 npm run build:mac    # dist/Bloch-darwin-arm64/Bloch.app (Apple Silicon, ad-hoc signed)
 npm run dmg          # release/Bloch-<version>-arm64.dmg
+npm run build:mac:universal && npm run dmg:universal   # Apple Silicon + Intel: release/Bloch-<version>-universal.dmg
 npm run build:web    # web-dist/ and Bloch-web.zip, for any static host
 npm run manual:pdf   # docs/Bloch-User-Manual.pdf
 ```
 Release checklist: (1) bump `version` in `package.json` and the two version lines in `docs/manual.html` (contents panel and footer);
 (2) `npm test`; (3) `npm run build:mac`, `npm run manual:pdf`, `npm run dmg`, `npm run build:web`; (4) commit and tag `vX.Y.Z`.
 Build output (`dist/`, `release/`, `web-dist/`, `Bloch-web.zip`, the manual PDF) is not kept in git.
-Third-party components and their licences: `THIRD_PARTY_NOTICES.md`.
+## Licence and citation
+Bloch is free software under the [MIT licence](LICENSE). Third-party components and their licences: `THIRD_PARTY_NOTICES.md`.
+If it helped your research, please cite it; `CITATION.cff` has the details (GitHub: *Cite this repository*). Bug reports and ideas: [Issues](https://github.com/Pravanop/Bloch/issues).

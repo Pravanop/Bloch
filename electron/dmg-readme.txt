@@ -1,11 +1,11 @@
-BLOCH  -  crystal structure viewer and editor           (test build, Apple Silicon Macs)
+BLOCH  -  crystal structure viewer and editor           (Mac)
 
 INSTALL
  1. Drag Bloch onto the Applications folder in this window.
  2. Open Bloch from Applications (or Launchpad).
 
 FIRST LAUNCH - macOS will probably say it cannot verify the app
- This test build is not yet notarized by Apple. It is safe to allow once:
+ This build is not yet notarized by Apple. It is safe to allow once:
    System Settings > Privacy & Security > scroll down to the message about
    "Bloch" > press "Open Anyway" > Open.
  Or, in Terminal:
@@ -18,6 +18,8 @@ USING IT
  - Samples... in the top bar loads small example structures.
 
 REQUIREMENTS
- Apple Silicon Mac (M1 or later). Apple menu > About This Mac shows "Chip: Apple M...".
+ A Mac with Apple Silicon or an Intel processor, macOS 11 or later.
 
-Please keep this build private. Send notes to whoever shared it with you.
+Bloch is free software (MIT licence). Source, updates and bug reports:
+  https://github.com/Pravanop/Bloch
+If you use it in your work, please cite it (see CITATION.cff on that page).
