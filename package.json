@@ -1,7 +1,7 @@
 {
   "name": "bloch",
   "productName": "Bloch",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Crystal structure viewer and editor",
   "private": true,
   "license": "MIT",
